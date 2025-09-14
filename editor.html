@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Screenshot</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f3f4f6;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 1200px;
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: white;
+        padding: 10px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      .header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin: 0;
+      }
+      .tools {
+        display: flex;
+        gap: 10px;
+      }
+      .tool-button {
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        background-color: #f9fafb;
+        color: #1f2937;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+      }
+      .tool-button:hover {
+        background-color: #e5e7eb;
+        transform: translateY(-2px);
+      }
+      .tool-button.active {
+        background-color: #007bff;
+        color: white;
+        border-color: #007bff;
+      }
+      .canvas-container {
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        text-align: center;
+      }
+      #editorCanvas {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        cursor: crosshair;
+      }
+      .loading-message {
+        font-size: 1.2rem;
+        color: #6b7280;
+        margin-top: 20px;
+      }
+    </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Edit Your Screenshot</h1>
+      <div class="tools">
+        <button id="draw-button" class="tool-button active">Draw</button>
+        <button id="save-button" class="tool-button">Save</button>
+      </div>
+    </div>
+    <div class="canvas-container">
+      <canvas id="editorCanvas"></canvas>
+    </div>
+  </div>
+
+  <script src="editor.js"></script>
+</body>
+</html>

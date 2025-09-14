@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Web Screenshot",
+  "version": "1.0",
+  "description": "A simple web screenshot extension.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "downloads",
+    "storage",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/camera_icon.png",
+      "48": "icons/camera_icon.png",
+      "128": "icons/camera_icon.png"
+    }
+  },
+  "icons": {
+    "16": "icons/camera_icon.png",
+    "48": "icons/camera_icon.png",
+    "128": "icons/camera_icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["editor.html", "editor.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
